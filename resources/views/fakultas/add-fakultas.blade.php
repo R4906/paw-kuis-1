@@ -1,76 +1,48 @@
-<x-layout>
-    <div class="container py-4">
+@extends('layouts.app')
+@section('title', 'Tambah Fakultas')
 
-        {{-- Header --}}
-        <div class="mb-4">
-            <h2 class="fw-bold mb-1">Tambah Fakultas</h2>
-            <p class="text-muted mb-0">
-                Silakan isi data fakultas dengan lengkap.
-            </p>
-        </div>
-
-        {{-- Card Form --}}
-        <div class="card border-0 shadow-sm">
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Tambah Fakultas</h5>
+            </div>
             <div class="card-body">
-
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
-
-                <form action="/fakultas" method="POST">
+                <form action="{{ route('fakultas.store') }}" method="POST">
                     @csrf
-
-                    {{-- Nama Fakultas --}}
                     <div class="mb-3">
-                        <label for="nama_fakultas" class="form-label fw-semibold">
-                            Nama Fakultas
-                        </label>
-
-                        <input
-                            type="text"
-                            id="nama_fakultas"
-                            name="nama_fakultas"
-                            class="form-control"
-                            placeholder="Contoh: Fakultas Teknik"
-                           >
+                        <label class="form-label fw-semibold">Nama Fakultas <span class="text-danger">*</span></label>
+                        <input type="text" name="nama_fakultas"
+                               class="form-control @error('nama_fakultas') is-invalid @enderror"
+                               value="{{ old('nama_fakultas') }}"
+                               placeholder="Contoh: Fakultas Teknologi Informasi">
+                        @error('nama_fakultas')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
-
-                    {{-- Nama Dekan --}}
-                    <div class="mb-4">
-                        <label for="nama_dekan" class="form-label fw-semibold">
-                            Nama Dekan
-                        </label>
-
-                        <input
-                            type="text"
-                            id="nama_dekan"
-                            name="nama_dekan"
-                            class="form-control"
-                            placeholder="Contoh: Dr. Budi Santoso"
-                            >
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nama Dekan <span class="text-danger">*</span></label>
+                        <input type="text" name="nama_dekan"
+                               class="form-control @error('nama_dekan') is-invalid @enderror"
+                               value="{{ old('nama_dekan') }}"
+                               placeholder="Contoh: Dr. Budi Santoso, M.Kom">
+                        @error('nama_dekan')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
-
-                    {{-- Action Button --}}
                     <div class="d-flex gap-2">
                         <button type="submit" class="btn btn-primary">
-                            Simpan
+                            <i class="bi bi-save me-1"></i> Simpan
                         </button>
-
-                        <a href="/fakultas" class="btn btn-outline-secondary">
-                            Kembali
+                        <a href="{{ route('fakultas.index') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-1"></i> Kembali
                         </a>
                     </div>
-
                 </form>
-
             </div>
         </div>
-
     </div>
-</x-layout>
+</div>
+@endsection
+

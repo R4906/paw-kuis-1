@@ -5,102 +5,80 @@ namespace App\Http\Controllers;
 use App\Models\Fakultas;
 use Illuminate\Http\Request;
 
-class FakultasController extends Controller
+class FakultasController
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $data = Fakultas::orderByDesc('created_at')->get();
-
-        return view('fakultas.list-fakultas', [
-            'fakultas' => $data,
-        ]);
+        $fakultas = Fakultas::latest()->paginate(10);
+        return view('fakultas.index', compact('fakultas'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('fakultas.add-fakultas');
+        return view('fakultas.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-         $validated = $request->validate([
-        'nama_fakultas' => ['required', 'max:5'],
-        'nama_dekan' => ['required', 'max:5'],
-         ],[ 
-            'nama_fakultas.required' => 'Nama fakultas wajib diisi.',
-            'nama_fakultas.max' => 'Nama fakultas tidak boleh lebih dari 5 karakter.',
-            'nama_dekan.required' => 'Nama dekan wajib diisi.',
-            'nama_dekan.max' => 'Nama dekan tidak boleh lebih dari 5 karakter.',
-         ]);
-
-        Fakultas::create([
-            'nama_fakultas' => $request->nama_fakultas,
-            'nama_dekan' => $request->nama_dekan,
+        $validated = $request->validate([
+            'nama_fakultas' => 'required|string|max:255',
+            'nama_dekan'    => 'required|string|max:255',
+        ], [
+            'nama_fakultas.required' => 'Nama Fakultas wajib diisi.',
+            'nama_dekan.required'    => 'Nama Dekan wajib diisi.',
         ]);
 
-        return redirect('/fakultas')->with('success', 'Fakultas berhasil disimpan.');
+        try {
+            Fakultas::create($validated);
+            return redirect()->route('fakultas.index')
+                ->with('success', 'Data Fakultas berhasil disimpan!');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Gagal menyimpan data. Silakan coba lagi.')
+                ->withInput();
+        }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Fakultas $fakulta)
+    public function show(Fakultas $fakultas)
     {
-        return view('fakultas.detail-fakultas', [
-            'fakultas' => $fakulta,
-        ]);
+        return view('fakultas.show', compact('fakultas'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Fakultas $fakulta)
+    public function edit(Fakultas $fakultas)
     {
-        return view('fakultas.edit-fakultas', [
-            'fakultas' => $fakulta,
-        ]);
+        return view('fakultas.edit', compact('fakultas'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Fakultas $fakulta)
+    public function update(Request $request, Fakultas $fakultas)
     {
-         $validated = $request->validate([
-        'nama_fakultas' => ['required', 'max:5'],
-        'nama_dekan' => ['required', 'max:5'],
-         ],[ 
-            'nama_fakultas.required' => 'Nama fakultas wajib diisi.',
-            'nama_fakultas.max' => 'Nama fakultas tidak boleh lebih dari 5 karakter.',
-            'nama_dekan.required' => 'Nama dekan wajib diisi.',
-            'nama_dekan.max' => 'Nama dekan tidak boleh lebih dari 5 karakter.',
-         ]);
-
-
-        $fakulta->update([
-            'nama_fakultas' => $request->nama_fakultas,
-            'nama_dekan' => $request->nama_dekan,
+        $validated = $request->validate([
+            'nama_fakultas' => 'required|string|max:255',
+            'nama_dekan'    => 'required|string|max:255',
+        ], [
+            'nama_fakultas.required' => 'Nama Fakultas wajib diisi.',
+            'nama_dekan.required'    => 'Nama Dekan wajib diisi.',
         ]);
 
-        return redirect('/fakultas');
+        try {
+            $fakultas->update($validated);
+            return redirect()->route('fakultas.index')
+                ->with('success', 'Data Fakultas berhasil diperbarui!');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Gagal memperbarui data. Silakan coba lagi.')
+                ->withInput();
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Fakultas $fakulta)
+    public function destroy(Fakultas $fakultas)
     {
-        $fakulta->delete();
-
-        return redirect()->back();
+        try {
+            $fakultas->delete();
+            return redirect()->route('fakultas.index')
+                ->with('success', 'Data Fakultas berhasil dihapus!');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Gagal menghapus data.');
+        }
     }
 }

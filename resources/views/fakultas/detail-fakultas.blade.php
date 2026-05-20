@@ -1,65 +1,33 @@
-<x-layout>
-    <div class="container py-4">
+@extends('layouts.app')
+@section('title', 'Detail Fakultas')
 
-        {{-- Header --}}
-        <div class="mb-4">
-            <h2 class="fw-bold mb-1">Detail Fakultas</h2>
-            <p class="text-muted mb-0">
-                Informasi lengkap data fakultas.
-            </p>
-        </div>
-
-        {{-- Card Detail --}}
-        <div class="card border-0 shadow-sm">
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Detail Fakultas</h5>
+            </div>
             <div class="card-body">
-
-                <table class="table table-borderless align-middle mb-0">
-                    <tbody>
-
-                        <tr>
-                            <th width="220" class="text-secondary">
-                                Nama Fakultas
-                            </th>
-
-                            <td width="20">:</td>
-
-                            <td class="fw-semibold">
-                                {{ $fakultas->nama_fakultas }}
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <th class="text-secondary">
-                                Nama Dekan
-                            </th>
-
-                            <td>:</td>
-
-                            <td>
-                                {{ $fakultas->nama_dekan }}
-                            </td>
-                        </tr>
-
-                    </tbody>
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="40%">Nama Fakultas</th>
+                        <td>{{ $fakultas->nama_fakultas }}</td>
+                    </tr>
+                    <tr>
+                        <th>Nama Dekan</th>
+                        <td>{{ $fakultas->nama_dekan }}</td>
+                    </tr>
+                    <tr>
+                        <th>Dibuat Pada</th>
+                        <td>{{ $fakultas->created_at->format('d M Y, H:i') }}</td>
+                    </tr>
                 </table>
-
-                {{-- Action Button --}}
-                <div class="mt-4 d-flex gap-2">
-
-                    <a href="/fakultas/{{ $fakultas->id }}/edit"
-                        class="btn btn-warning text-white">
-                        Edit
-                    </a>
-
-                    <a href="/fakultas"
-                        class="btn btn-outline-secondary">
-                        Kembali
-                    </a>
-
-                </div>
-
+                <a href="{{ route('fakultas.index') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i> Kembali
+                </a>
             </div>
         </div>
-
     </div>
-</x-layout>
+</div>
+@endsection

@@ -1,96 +1,56 @@
-<x-layout>
-    <div class="container py-4">
+@extends('layouts.app')
+@section('title', 'Data Fakultas')
 
-        {{-- Header --}}
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h2 class="fw-bold mb-0">Data Fakultas</h2>
-                <small class="text-muted">
-                    List seluruh fakultas
-                </small>
-            </div>
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-building me-2"></i>Data Fakultas</h4>
+    <a href="{{ route('fakultas.create') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Tambah Fakultas
+    </a>
+</div>
 
-            <a href="/fakultas/create" class="btn btn-primary">
-                + Tambah Fakultas
-            </a>
-        </div>
-
-        {{-- Card --}}
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
-
-                <div class="table-responsive">
-                    <table class="table table-striped table-hover align-middle mb-0">
-
-                        <thead class="table-dark">
-                            <tr>
-                                <th width="80">No</th>
-                                <th>Fakultas</th>
-                                <th>Dekan</th>
-                                <th width="320">Aksi</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            @forelse ($fakultas as $item)
-                                <tr>
-                                    <td>
-                                        <span class="badge bg-secondary">
-                                            {{ $loop->iteration }}
-                                        </span>
-                                    </td>
-
-                                    <td class="fw-semibold">
-                                        {{ $item->nama_fakultas }}
-                                    </td>
-
-                                    <td>
-                                        {{ $item->nama_dekan }}
-                                    </td>
-
-                                    <td>
-                                        <div class="d-flex gap-2 flex-wrap">
-
-                                            <a href="/fakultas/{{ $item->id }}/edit"
-                                                class="btn btn-sm btn-warning text-white">
-                                                Edit
-                                            </a>
-
-                                            <a href="/fakultas/{{ $item->id }}"
-                                                class="btn btn-sm btn-info text-white">
-                                                Detail
-                                            </a>
-
-                                            <form action="/fakultas/{{ $item->id }}"
-                                                method="post"
-                                                onsubmit="return confirm('Yakin ingin menghapus data?')">
-
-                                                @csrf
-                                                @method('DELETE')
-
-                                                <button type="submit"
-                                                    class="btn btn-sm btn-danger">
-                                                    Hapus
-                                                </button>
-                                            </form>
-
-                                        </div>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="4" class="text-center py-4 text-muted">
-                                        Data fakultas belum tersedia.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-
-                    </table>
-                </div>
-
-            </div>
-        </div>
-
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>No</th>
+                    <th>Nama Fakultas</th>
+                    <th>Nama Dekan</th>
+                    <th class="text-center">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($fakultas as $item)
+                <tr>
+                    <td>{{ $loop->iteration + ($fakultas->currentPage() - 1) * $fakultas->perPage() }}</td>
+                    <td>{{ $item->nama_fakultas }}</td>
+                    <td>{{ $item->nama_dekan }}</td>
+                    <td class="text-center">
+                        <a href="{{ route('fakultas.show', $item->id) }}" class="btn btn-sm btn-info text-white">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{{ route('fakultas.edit', $item->id) }}" class="btn btn-sm btn-warning">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <form action="{{ route('fakultas.destroy', $item->id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('Yakin ingin menghapus?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">Belum ada data.</td>
+                </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
-</x-layout>
+</div>
+<div class="mt-3">{{ $fakultas->links() }}</div>
+@endsection

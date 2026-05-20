@@ -1,13 +1,15 @@
 <?php
 
-use App\Http\Controllers\FakultasController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FakultasController;
+use App\Http\Controllers\ProdiController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('fakultas.index');
 });
 
-Route::resource('/fakultas', FakultasController::class);
+Route::resource('fakultas', FakultasController::class);
+Route::resource('prodi', ProdiController::class);
 
 // Route::get('/fakultas', function (){
 //     return view('fakultas.list-fakultas');
